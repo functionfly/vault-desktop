@@ -127,7 +127,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: rust
           # `none`, NOT `autobuild`. Rust has no CodeQL extractor shim that
@@ -148,7 +148,7 @@ jobs:
           build-mode: none
           config-file: ./.github/codeql/config.yml
 
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
         with:
           category: /language:rust
 
@@ -161,7 +161,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: javascript-typescript
           # `none` is correct here: the webview is a plain TS/Vite project with
@@ -172,6 +172,6 @@ jobs:
           build-mode: none
           config-file: ./.github/codeql/config.yml
 
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
         with:
           category: /language:javascript-typescript
