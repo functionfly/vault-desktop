@@ -291,7 +291,7 @@ jobs:
         run: bunx tauri build --no-bundle
 
       - name: Upload binary
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vault-desktop-${{ matrix.os }}
           path: src-tauri/target/release/functionfly-vault-desktop*
@@ -439,7 +439,7 @@ jobs:
         # `scripts/staging-smoke.sh` is still the manual pre-merge gate for a
         # real-staging run: the headless CI runner has no OS keychain, so the
         # three-platform keychain check can only be done by a human.
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: vault-desktop-smoke-script
           path: scripts/staging-smoke.sh
